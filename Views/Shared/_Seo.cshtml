@@ -1,0 +1,47 @@
+@using System
+@{
+    var title = ViewData["Title"] as string ?? "Coffee Shop";
+    var metaDescription = ViewData["MetaDescription"] as string;
+    var metaKeywords = ViewData["MetaKeywords"] as string;
+    var canonical = ViewData["Canonical"] as string;
+    var ogTitle = ViewData["OgTitle"] as string ?? title;
+    var ogDescription = ViewData["OgDescription"] as string ?? metaDescription;
+    var ogImage = ViewData["OgImage"] as string;
+    var twitterCard = ViewData["TwitterCard"] as string ?? "summary_large_image";
+    var robots = ViewData["Robots"] as string ?? "index,follow";
+    var siteName = ViewData["SiteName"] as string ?? "Coffee Shop";
+}
+
+<title>@title</title>
+@if (!String.IsNullOrWhiteSpace(metaDescription)) {
+    <meta name="description" content="@metaDescription" />
+}
+@if (!String.IsNullOrWhiteSpace(metaKeywords)) {
+    <meta name="keywords" content="@metaKeywords" />
+}
+<meta name="robots" content="@robots" />
+@if (!String.IsNullOrWhiteSpace(canonical)) {
+    <link rel="canonical" href="@canonical" />
+}
+
+<!-- Open Graph -->
+<meta property="og:site_name" content="@siteName" />
+<meta property="og:title" content="@ogTitle" />
+@if (!String.IsNullOrWhiteSpace(ogDescription)) { <meta property="og:description" content="@ogDescription" /> }
+@if (!String.IsNullOrWhiteSpace(ogImage)) { <meta property="og:image" content="@ogImage" /> }
+
+<!-- Twitter -->
+<meta name="twitter:card" content="@twitterCard" />
+<meta name="twitter:title" content="@ogTitle" />
+@if (!String.IsNullOrWhiteSpace(ogDescription)) { <meta name="twitter:description" content="@ogDescription" /> }
+@if (!String.IsNullOrWhiteSpace(ogImage)) { <meta name="twitter:image" content="@ogImage" /> }
+
+<!-- Basic JSON-LD WebSite structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "@siteName",
+  "url": "@canonical"
+}
+</script>

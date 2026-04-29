@@ -1,0 +1,74 @@
+﻿@using Microsoft.AspNetCore.Identity;
+@inject SignInManager<Users> signInManager;
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    @await Html.PartialAsync("_Seo")
+    <link rel="icon" href="~/img/logo2.png" type="image/x-icon" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="~/assets/css/style.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/main.css" asp-append-version="true" />
+ 
+</head>
+<body>
+    <header class="header">
+        <a asp-controller="Home" asp-action="Index" class="logo">
+            <img src="~/img/logo3.jpg" alt="Logo" height="300" width="150">
+        </a>
+        <nav class="navbar">
+            <ul>
+                <li><a asp-controller="Home" asp-action="Index">Acasa</a></li>
+                <li><a asp-controller="Espressoare" asp-action="Espressoare">Espressoare</a></li>
+                <li><a asp-controller="Home" asp-action="Poveste">Povestea noastra</a></li>
+                <li><a asp-controller="TipuriCafea" asp-action="Tipuri_cafea">Tipuri cafea</a></li>
+                <li><a asp-controller="Subscription" asp-action="Abonament">Abonament cafea</a></li>
+                <li><a asp-controller="Review" asp-action="Recenzii">Recenzii</a></li>
+                <li><a asp-controller="Home" asp-action="Intrebari">Intrebari frecvente</a></li>
+                <li><a asp-controller="Contact" asp-action="Contact">Contact</a></li>
+                @if (signInManager.IsSignedIn(User))
+                {
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-controller="Account" asp-action="Logout">Logout</a>
+                    </li>
+                }
+            </ul>
+            
+        </nav>
+
+        <div class="icons">
+
+            <a asp-controller="CosCumparaturi" asp-action="Cart"><div class="fas fa-shopping-cart" id="cart-btn"></div> </a>
+
+
+            
+            @if (signInManager.IsSignedIn(User))
+            {
+                <a asp-controller="Users" asp-action="User" id="loginVerify"><div class="fas fa-user" id="login-btn"></div></a>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Login" id="loginVerify"><div class="fas fa-user" id="login-btn"></div></a>
+            }
+            
+        </div>
+
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation/1.19.5/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

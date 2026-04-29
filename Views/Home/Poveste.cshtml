@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Povestea noastră - Coffee Shop";
+    ViewData["MetaDescription"] = "Află povestea noastră: pasiunea pentru cafea, tehnologiile pe care le folosim și misiunea noastră de a aduce espressoarele de calitate în casele clienților.";
+    ViewData["MetaKeywords"] = "poveste, despre noi, cafea, valori";
+    ViewData["OgImage"] = Url.Content("~/img/Herobanner.jpg");
+    ViewData["Canonical"] = Url.Content("~/Home/Poveste");
+}
+
+<section class="about" id="about">
+
+    <div class="row">
+
+        <div class="image">
+            <iframe width="1450" height="100" src="~/img/Herobanner.mp4"></iframe>
+        </div>
+
+        <div class="content">
+            <h3>
+                Lasă-te învăluit de experiența
+                premium a cafelei
+            </h3>
+            <p>Experimentează simplitatea espressoarelor noastre automate fără compromisuri de la calitate. Indiferent dacă este vorba despre un espresso sau un cappucciono, bucură-te de băutura ta preferată pe bază de cafea, cu o singură atingere.</p>
+            <p></p>
+
+        </div>
+        <div class="content2">
+            <iframe width="800" height="400" src="~/img/Sidecard-A-mobile.mp4"></iframe>
+            <div class="content2txt">
+                <h4>TEHNOLOGIILE LATTECREMA HOT ȘI COOL</h4>
+                <h3>Un cappuccino perfect, cald sau rece</h3>
+                <p>Datorită comenzilor electronice de înaltă precizie, tehnologiile LatteCrema Hot și Cool pregătesc automat o spumă bogată, cremoasă și de lungă durată, la temperatura potrivită, caldă sau rece, și prin simpla atingere a unui buton. Bucură-te de toate băuturile preferate cu lapte sau chiar cu alternative pe bază de plante.*Tehnologia Cold Extraction extrage aroma florală și dulceața naturală a boabelor tale preferate, folosind apă la presiune scăzută și la temperatura camerei, pentru o cafea delicioasă și revigorantă Cold Brew preparată în mai puțin de 5 minute.</p>
+
+            </div>
+        </div>
+
+
+    </div>
+</section>
+
+@section Scripts {
+    <script src="assets/js/isLogged.js"></script>
+}

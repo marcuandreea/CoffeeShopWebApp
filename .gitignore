@@ -1,0 +1,8 @@
+**/bin/
+**/obj/
+**/.vs/
+**/wwwroot/uploads/assignments/**
+**/wwwroot/uploads/classrooms/**
+**/wwwroot/uploads/documents/**
+**/wwwroot/uploads/users/**
+**/Migrations/**
